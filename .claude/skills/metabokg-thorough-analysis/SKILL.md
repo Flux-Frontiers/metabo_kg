@@ -205,6 +205,9 @@ for coupling in report.pathway_couplings[:3]:
 
 ### Data Collection
 
+Run these from the Metabo_kg repo root (`~/repos/Metabo_kg`); the script is
+not part of the installed package.
+
 ```bash
 # Download 30 curated KEGG KGML pathway files
 python scripts/collect_pathway_data.py
