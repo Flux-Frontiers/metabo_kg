@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Flux-Frontiers/metabo_kg/main/assets/metabokg_banner.png" alt="MetaboKG" width="720"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Flux-Frontiers/metabo_kg/main/assets/metabokg_banner.png">
+    <img src="https://raw.githubusercontent.com/Flux-Frontiers/metabo_kg/main/assets/metabokg_banner_paper.png" alt="MetaboKG" width="720"/>
+  </picture>
 </p>
 
 [![CI](https://github.com/flux-frontiers/metabo_kg/actions/workflows/ci.yml/badge.svg)](https://github.com/flux-frontiers/metabo_kg/actions/workflows/ci.yml)
