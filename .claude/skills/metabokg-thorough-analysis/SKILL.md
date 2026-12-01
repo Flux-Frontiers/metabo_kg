@@ -1,3 +1,16 @@
+---
+name: metabokg-thorough-analysis
+description: >
+  Comprehensive graph analysis of a MetaboKG metabolic pathway database: hub
+  metabolites, complex reactions, cross-pathway junctions, pathway coupling,
+  topological patterns (dead-end metabolites, isolated nodes, metabolic
+  cycles) and top enzymes. Use this skill when the user asks to "analyze this
+  pathway database thoroughly", "give me a complete metabokg analysis",
+  "pathway deep dive", "metabolic network architecture report", "find hub
+  metabolites", "which pathways are tightly coupled?", "run metabokg
+  analyze", or wants a structured Markdown report on a metabolic network.
+---
+
 # MetaboKG Thorough Pathway Analysis Skill
 
 ## Overview
