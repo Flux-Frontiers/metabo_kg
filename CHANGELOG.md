@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.1] - 2026-12-10
+
 ### Added
 
 - **An Art Techno logo.** The cycle: eight compounds on an octagon, flux
@@ -21,6 +23,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **README images use absolute URLs.** The banner and the architecture
   diagram link to `raw.githubusercontent.com`, pinned to `main`, so they show
   on PyPI and anywhere else the README is rendered outside GitHub.
+
+### Security
+
+- **Lock refresh.** filelock 4.5.0 clears the 30 open Dependabot alerts, and
+  kgmodule-utils moves from 0.31.0 to 0.35.0. kgmodule-utils caps
+  sentence-transformers below 6, so the lock moves it from 6.0.1 to 5.7.0.
+  Floors are unchanged.
 
 ## [0.18.0] - 2026-10-26
 
