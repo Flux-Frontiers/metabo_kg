@@ -8,7 +8,7 @@
 [![CI](https://github.com/flux-frontiers/metabo_kg/actions/workflows/ci.yml/badge.svg)](https://github.com/flux-frontiers/metabo_kg/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![License: Elastic-2.0](https://img.shields.io/badge/License-Elastic--2.0-blue.svg)](https://www.elastic.co/licensing/elastic-license)
-[![Version](https://img.shields.io/badge/version-0.18.0-blue.svg)](https://github.com/flux-frontiers/metabo_kg/releases)
+[![Version](https://img.shields.io/badge/version-0.18.1-blue.svg)](https://github.com/flux-frontiers/metabo_kg/releases)
 [![Poetry](https://img.shields.io/endpoint?url=https://python-poetry.org/badge/v0.json)](https://python-poetry.org/)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.19740563-blue.svg)](https://doi.org/10.5281/zenodo.19740563)
 
@@ -213,13 +213,13 @@ If you use MetaboKG in your research, please cite it:
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.19740563-blue.svg)](https://doi.org/10.5281/zenodo.19740563)
 
-> Suchanek, E. G. (2026). *MetaboKG: Metabolic Pathway Knowledge Graph* (Version 0.18.0) [Software]. Flux-Frontiers. https://doi.org/10.5281/zenodo.19740563
+> Suchanek, E. G. (2026). *MetaboKG: Metabolic Pathway Knowledge Graph* (Version 0.18.1) [Software]. Flux-Frontiers. https://doi.org/10.5281/zenodo.19740563
 
 ```bibtex
 @software{suchanek_metabo_kg,
   author    = {Suchanek, Eric G.},
   title     = {{MetaboKG}: Metabolic Pathway Knowledge Graph},
-  version   = {0.18.0},
+  version   = {0.18.1},
   year      = {2026},
   publisher = {Flux-Frontiers},
   doi       = {10.5281/zenodo.19740563},
