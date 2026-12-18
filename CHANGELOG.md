@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- The copies of the `pycodekg` and `pycodekg-thorough-analysis` Claude Code
+  skills in `.claude/skills`. The skills now live in pycode_kg at
+  `plugin/skills/`.
+
 ## [0.18.1] - 2026-12-10
 
 ### Added
