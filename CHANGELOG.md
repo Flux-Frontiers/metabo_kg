@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The `metabokg` and `metabokg-thorough-analysis` Claude Code skills moved
+  to `plugin/skills/`. `.claude/skills/<name>` is now a symlink to each;
+  `scripts/install-skill.sh`, `docs/MCP.md` and the edit permission in
+  `.claude/settings.json` use the new path.
+
 ### Removed
 
 - The copies of the `pycodekg` and `pycodekg-thorough-analysis` Claude Code
