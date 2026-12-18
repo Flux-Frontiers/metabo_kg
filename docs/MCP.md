@@ -365,5 +365,5 @@ Restart the MCP server afterwards — it holds an open handle to the graph.
 
 **See also:** [INSTALL.md](INSTALL.md) for full installation,
 [CHEATSHEET.md](CHEATSHEET.md) for CLI flags, and
-[`.claude/skills/metabokg/SKILL.md`](../.claude/skills/metabokg/SKILL.md) for
+[`plugin/skills/metabokg/SKILL.md`](../plugin/skills/metabokg/SKILL.md) for
 the agent-facing skill.
