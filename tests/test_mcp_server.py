@@ -270,12 +270,17 @@ def test_db_resolves_under_repo_and_from_the_env(db, monkeypatch):
     assert seen[2][0] == repo.resolve() / "other.sqlite"
 
 
-def test_a_missing_graph_is_refused(tmp_path):
-    with pytest.raises(BaseException) as info:  # noqa: PT011 -- ExceptionGroup from the task group
-        _session(_server(tmp_path / "absent.sqlite"), lambda c: c.call_tool("stats", {}))
-    assert "no graph at" in repr(info.value) or any(
-        "no graph at" in str(e) for e in getattr(info.value, "exceptions", ())
-    )
+def test_a_missing_graph_starts_and_each_call_reports_it(tmp_path):
+    """The server starts in any folder; a missing graph is the call's error."""
+
+    async def calls(client):
+        listed = await client.list_tools()
+        return listed, await client.call_tool("stats", {})
+
+    listed, result = _session(_server(tmp_path / "absent.sqlite"), calls)
+    assert listed.tools
+    assert result.isError
+    assert "no graph at" in result.content[0].text
 
 
 def test_sse_is_refused(tmp_path):
