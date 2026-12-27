@@ -292,7 +292,7 @@ with MetaKG(db_path="data/hsa_pathways/.metabokg/hsa.sqlite") as kg:
 ## Quick-Start
 
 ```bash
-pip install metabokg[simulate,viz]
+pip install "metabo-kg[simulate,viz]"
 
 # Stages 0–4 — integrity check, fetch missing TSVs, build all corpora, seed kinetics
 metabokg-init

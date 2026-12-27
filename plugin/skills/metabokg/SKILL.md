@@ -20,12 +20,12 @@ MetaboKG is the metabolism-domain sibling of PyCodeKG (code) and DocKG (document
 poetry install --all-extras   # installs viz, viz3d, mcp extras
 
 # In another repo as a dependency
-poetry add "metabo-kg[mcp] @ git+https://github.com/Flux-Frontiers/metabo_kg.git"
+poetry add metabo-kg
 ```
 
 Adds to `pyproject.toml`:
 ```toml
-metabo-kg = { git = "https://github.com/Flux-Frontiers/metabo_kg.git", extras = ["mcp"] }
+dependencies = ["metabo-kg>=0.18.1"]
 ```
 
 ## First-Time Setup: `metabokg init`
