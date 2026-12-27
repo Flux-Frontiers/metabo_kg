@@ -13,11 +13,14 @@ MetaboKG is the metabolism-domain sibling of PyCodeKG (code) and DocKG (document
 
 **Repository:** https://github.com/Flux-Frontiers/metabo_kg
 
-## Installation (Poetry)
+## Installation
 
 ```bash
+# The global tool, which the Claude Code plugin runs
+uv tool install "metabo-kg[simulate]"
+
 # In the metabo_kg repo itself
-poetry install --all-extras   # installs viz, viz3d, mcp extras
+poetry install --all-extras   # simulate, viz, viz3d and biopax
 
 # In another repo as a dependency
 poetry add metabo-kg
@@ -267,6 +270,9 @@ GROUP BY category;
 
 ## Configure Claude Code / Kilo Code (`.mcp.json`)
 
+In Claude Code the `metabokg` plugin already starts the server; add this entry
+only where the plugin is not installed.
+
 ```json
 {
   "mcpServers": {
@@ -394,7 +400,7 @@ Snapshot JSON files live under `**/.metabokg/snapshots/` and are tracked in git 
 - Embedding model: ~100 MB, downloaded once on first build
 - ODE method: `BDF` (stiff-optimized for metabolic systems)
 - ODE tolerances: `rtol=1e-3`, `atol=1e-5`
-- Transport: `stdio` (Claude Code/Desktop), `sse` (HTTP clients)
+- Transport: `stdio` (Claude Code/Desktop), `streamable-http` (HTTP clients)
 
 ## Troubleshooting
 
@@ -407,7 +413,6 @@ Snapshot JSON files live under `**/.metabokg/snapshots/` and are tracked in git 
 | Glycan nodes unresolved (`gl:G#####`) | `data/kegg_glycan_names.tsv` missing — run `metabokg init` |
 | MCP server not appearing | Use absolute paths in config; reload VS Code |
 | Wrong DB loaded | Multiple corpora in repo — pass explicit `--db` to point at the correct `.sqlite` |
-| `mcp package not found` | `poetry install --all-extras` (must include `[mcp]` extra) |
 | `detect-secrets` pre-commit failure | `detect-secrets scan --update .secrets.baseline` |
 
 ## Full Reference

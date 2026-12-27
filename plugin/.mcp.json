@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "metabokg": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/bin/metabokg-mcp",
+      "args": [
+        "--repo",
+        "${CLAUDE_PROJECT_DIR}"
+      ]
+    }
+  }
+}

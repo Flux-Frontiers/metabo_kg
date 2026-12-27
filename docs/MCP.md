@@ -120,7 +120,51 @@ metabokg mcp --transport streamable-http --port 8765
 
 ## 3. Claude Code / Kilo Code
 
-Both read MCP servers from **`.mcp.json`** in the project root.
+### Claude Code plugin
+
+The `metabokg` plugin replaces the `.mcp.json` entry below. It starts the
+server for the open project and adds the `metabokg` and
+`metabokg-thorough-analysis` skills.
+
+1. Install the tool globally. The plugin runs it and never installs Python.
+   The `simulate` extra brings SciPy, which the `simulate_*` tools need:
+
+   ```bash
+   uv tool install "metabo-kg[simulate]"
+   ```
+
+2. Add the fleet marketplace and install the plugin, in Claude Code or Codex:
+
+   ```
+   /plugin marketplace add Flux-Frontiers/KGRAG
+   /plugin install metabokg@flux-frontiers
+   ```
+
+   The same plugin installs in Codex:
+
+   ```bash
+   codex plugin marketplace add Flux-Frontiers/KGRAG
+   codex plugin add metabokg@flux-frontiers
+   ```
+
+3. In Claude Code's `/plugin`, turn on auto-update for `flux-frontiers`.
+
+The plugin serves `data/hsa_pathways/.metabokg/` under the open project. In a
+project without it, each tool call returns an error and nothing is created,
+unless one of these is set:
+
+- `METABOKG_REPO`: a MetaboKG checkout to serve when the open project has no
+  corpus.
+- `METABOKG_DB` and `METABOKG_VECTORS`: a specific corpus, for example the CHO
+  one. Set both.
+
+Remove any `metabokg` entry from the project's `.mcp.json`, or the server
+starts twice. After you change a tool, run
+`metabokg mcp --write-plugin plugin`; `tests/test_plugin.py` fails until you do.
+
+### `.mcp.json`
+
+Claude Code without the plugin, and Kilo Code, read MCP servers from **`.mcp.json`** in the project root.
 
 ```json
 {

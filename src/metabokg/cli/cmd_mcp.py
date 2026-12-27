@@ -42,7 +42,10 @@ def _build_server(repo: Path, db: Path | None, vectors: Path | None, model: str 
     return build_server(db_path, vectors_path, model)
 
 
-mcp_command = add_mcp_command(cli, _build_server)
+# package= is explicit: an editable install maps no import name to its
+# distribution, so kg_utils cannot find it for --write-plugin.
+PLUGIN_ENV_VARS = ("METABOKG_DB", "METABOKG_VECTORS")
+mcp_command = add_mcp_command(cli, _build_server, package="metabo-kg", env_vars=PLUGIN_ENV_VARS)
 
 # ---------------------------------------------------------------------------
 # Standalone entry-point alias
