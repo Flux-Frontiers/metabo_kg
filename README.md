@@ -141,7 +141,26 @@ Kinetic parameters are seeded from BRENDA / SABIO-RK literature values via `meta
 
 ## Use it from Claude (or any LLM)
 
-Two integration paths, depending on the LLM:
+In Claude Code, install the `metabokg` plugin. It brings the MCP server and the
+MetaboKG skills, and runs the globally installed `metabokg`
+(`uv tool install "metabo-kg[simulate]"`):
+
+```
+/plugin marketplace add Flux-Frontiers/KGRAG
+/plugin install metabokg@flux-frontiers
+```
+
+The same plugin installs in Codex:
+
+```bash
+codex plugin marketplace add Flux-Frontiers/KGRAG
+codex plugin add metabokg@flux-frontiers
+```
+
+It serves the corpus built in the open project, or the one `METABOKG_REPO`
+names. Details: [docs/MCP.md](docs/MCP.md#claude-code-plugin).
+
+Without the plugin there are two integration paths, depending on the LLM:
 
 - **Claude / MCP-aware clients:** `metabokg-mcp` exposes the graph as MCP tools (`pack`, `query_pathway`, `get_compound`, `get_reaction`, `find_path`, `seed_kinetics`, `simulate_fba`, `simulate_ode`, `simulate_whatif`). Setup for Claude Code, Claude Desktop, Kilo Code, and Copilot is in [docs/MCP.md](docs/MCP.md).
 - **Anything else (Ollama, OpenAI, local llamas):** `metabokg-pack "TCA cycle"` produces self-contained Markdown or JSON with reactions, substrates, products, and enzymes already wired together. Pipe it into any context window:

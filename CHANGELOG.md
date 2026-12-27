@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **metabo-kg is on PyPI**, from 0.18.1: `pip install metabo-kg`. The release
   workflow publishes each tag's files, and can publish an existing release
   when started by hand.
+- **A Claude Code and Codex plugin, `metabokg`.** It starts the MCP server for
+  the open project and carries both skills. `metabokg mcp --write-plugin
+  plugin` generates it, and a test fails when it is stale. The lock moves to
+  kgmodule-utils 0.40.0, which writes the Codex files.
 
 ### Fixed
 
