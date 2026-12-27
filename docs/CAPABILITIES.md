@@ -499,7 +499,7 @@ path = kg.find_path("cpd:kegg:C00031", "cpd:kegg:C00022", max_hops=8)
 
 ## 7. Simulation Engine
 
-The simulation engine lives in `metabokg.simulate`.  It requires `scipy` (`pip install metabokg[simulate]`).
+The simulation engine lives in `metabokg.simulate`.  It requires `scipy` (`pip install "metabo-kg[simulate]"`).
 
 ```python
 from metabokg.store import MetaStore
@@ -1211,7 +1211,7 @@ metabokg-simulate whatif [--pathway ID|NAME]
 
 ### `metabokg-viz`
 
-Launches a **Streamlit** web application for interactive pathway exploration (requires `pip install metabokg[viz]`).
+Launches a **Streamlit** web application for interactive pathway exploration (requires `pip install "metabo-kg[viz]"`).
 
 ```
 metabokg-viz [--db   .metabokg/hsa.sqlite]
@@ -1222,7 +1222,7 @@ metabokg-viz [--db   .metabokg/hsa.sqlite]
 
 ### `metabokg-viz3d`
 
-Launches a **PyVista** 3D graph viewer (requires `pip install metabokg[viz3d]`).
+Launches a **PyVista** 3D graph viewer (requires `pip install "metabo-kg[viz3d]"`).
 
 ```
 metabokg-viz3d [--db     .metabokg/hsa.sqlite]
@@ -1456,8 +1456,8 @@ poetry install --all-extras           # every user-facing extra
 poetry install --with dev             # dev toolchain (Poetry only)
 
 # With pip (after package release)
-pip install metabokg[simulate]
-pip install metabokg[simulate,viz]
+pip install "metabo-kg[simulate]"
+pip install "metabo-kg[simulate,viz]"
 ```
 
 See [`docs/INSTALL.md`](INSTALL.md) for a full step-by-step installation guide.
@@ -1468,7 +1468,7 @@ See [`docs/INSTALL.md`](INSTALL.md) for a full step-by-step installation guide.
 
 ```bash
 # 1. Install
-pip install metabokg[simulate,mcp]
+pip install "metabo-kg[simulate]"
 
 # 2. Build the graph from a directory of KGML / SBML / BioPAX / CSV files
 metabokg-build --data ./pathways --db .metabokg/hsa.sqlite

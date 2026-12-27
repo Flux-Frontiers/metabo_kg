@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **metabo-kg is on PyPI**, from 0.18.1: `pip install metabo-kg`. The release
+  workflow publishes each tag's files, and can publish an existing release
+  when started by hand.
+
+### Fixed
+
+- The docs named the package `metabokg` in `pip install` commands. The package
+  is `metabo-kg`, and it has no `mcp` extra: the MCP server is always included.
+
 ### Changed
 
 - The `metabokg` and `metabokg-thorough-analysis` Claude Code skills moved
