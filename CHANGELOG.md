@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The lock carries kgmodule-utils 0.41.0.
 - The `metabokg` and `metabokg-thorough-analysis` Claude Code skills moved
   to `plugin/skills/`. `.claude/skills/<name>` is now a symlink to each;
   `scripts/install-skill.sh`, `docs/MCP.md` and the edit permission in
