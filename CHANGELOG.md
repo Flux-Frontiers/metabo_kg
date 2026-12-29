@@ -19,11 +19,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `metabokg snapshot save` no longer prints `None` as the saved path when
+  nothing changed since the last snapshot. kgmodule-utils 0.41 and later save
+  nothing in that case, and the command now says so.
 - The docs named the package `metabokg` in `pip install` commands. The package
   is `metabo-kg`, and it has no `mcp` extra: the MCP server is always included.
 
 ### Changed
 
+- The lock carries kgmodule-utils 0.41.0.
 - The `metabokg` and `metabokg-thorough-analysis` Claude Code skills moved
   to `plugin/skills/`. `.claude/skills/<name>` is now a symlink to each;
   `scripts/install-skill.sh`, `docs/MCP.md` and the edit permission in

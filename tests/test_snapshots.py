@@ -15,9 +15,12 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
+from click.testing import CliRunner
 from kg_utils.snapshots import Snapshot as SharedSnapshot
 from kg_utils.snapshots import SnapshotManager as BaseSnapshotManager
 
+from metabokg.cli.main import cli
+from metabokg.primitives import MetaNode
 from metabokg.snapshots import (
     Snapshot,
     SnapshotDelta,
@@ -26,6 +29,7 @@ from metabokg.snapshots import (
     delta_from_dict,
     metrics_from_dict,
 )
+from metabokg.store import MetaStore
 
 
 @pytest.fixture
@@ -348,3 +352,19 @@ def test_package_name_comes_from_the_class_attribute(mgr: SnapshotManager) -> No
     """
     assert mgr.package_name == "metabo-kg"
     assert SnapshotManager.package_name == "metabo-kg"
+
+
+def test_an_unchanged_snapshot_is_reported_not_printed_as_none(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """kgmodule-utils returns ``None`` when nothing changed and nothing was saved."""
+    db = tmp_path / "hsa.sqlite"
+    store = MetaStore(db)
+    store.write([MetaNode(id="cpd:kegg:C00031", kind="compound", name="D-Glucose")], [])
+    store.close()
+    monkeypatch.setattr(BaseSnapshotManager, "save_snapshot", lambda *_a, **_k: None)
+
+    saved = CliRunner().invoke(cli, ["snapshot", "save", "--db", str(db)])
+    assert saved.exit_code == 0, saved.output
+    assert "nothing saved" in saved.output
+    assert "None" not in saved.output and "OK Snapshot saved" not in saved.output
