@@ -53,7 +53,7 @@ packages = [{ include = "metabokg", from = "src" }]
 # ---------------------------------------------------------------------------
 [project]
 name = "metabo-kg"
-version = "0.18.1"
+version = "0.19.0"
 description = "Metabolic pathway parser and semantic knowledge graph with MCP support"
 readme = "README.md"
 license = "Elastic-2.0"
@@ -81,7 +81,8 @@ dependencies = [
     # "kg-utils" in every snapshot's tool field.
     # 0.29.0: the MCP server is kg_utils.mcp's ([mcp] brings mcp itself),
     # stats() is the fleet stats shape, and LanceDB is gone.
-    "kgmodule-utils[semantic,sqlite-vec,mcp]>=0.29.0",
+    # 0.40.0: `metabokg mcp --write-plugin` writes the Codex files.
+    "kgmodule-utils[semantic,sqlite-vec,mcp]>=0.40.0",
 ]
 
 # Extras are user-facing features only. Dev tooling is a Poetry group below.
