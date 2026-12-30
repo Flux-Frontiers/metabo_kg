@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **pyarrow 26.0.1** in the lock, for CVE-2026-111497 (critical), a flaw in
+  the Brotli decoder it carries, fixed in 26.0.1. Only the optional Streamlit
+  app brings it in.
+
 ### Added
 
 - **metabo-kg is on PyPI**, from 0.18.1: `pip install metabo-kg`. The release
