@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-29
+
 ### Security
 
 - **pyarrow 26.0.1** in the lock, for CVE-2026-111497 (critical), a flaw in
@@ -34,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - The lock carries kgmodule-utils 0.41.0.
+- Requires `kgmodule-utils>=0.40.0`, for the generated Codex files.
 - The `metabokg` and `metabokg-thorough-analysis` Claude Code skills moved
   to `plugin/skills/`. `.claude/skills/<name>` is now a symlink to each;
   `scripts/install-skill.sh`, `docs/MCP.md` and the edit permission in
