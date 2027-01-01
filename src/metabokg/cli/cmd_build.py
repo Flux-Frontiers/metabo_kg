@@ -20,6 +20,7 @@ from metabokg.cli.options import (
     data_option,
     db_option,
     model_option,
+    require_graph,
     vectors_option,
 )
 
@@ -126,8 +127,7 @@ def enrich(db: str, data: str | None) -> None:
         python scripts/download_kegg_names.py
     """
     db_path = Path(db)
-    if not db_path.exists():
-        raise click.ClickException(f"database not found: {db_path}\nRun 'metabokg build' first.")
+    require_graph(db_path)
 
     from metabokg import MetaKG
 

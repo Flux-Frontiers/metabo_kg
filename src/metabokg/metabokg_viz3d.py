@@ -38,17 +38,13 @@ def main(
     export_png: str | None = None,
 ) -> None:
     """Launch the 3-D knowledge-graph visualiser."""
-    from metabokg.cli.options import resolve_db, resolve_vectors
+    from metabokg.cli.options import require_graph, resolve_db, resolve_vectors
 
     db_str = resolve_db(db)
     vectors_str = resolve_vectors(vectors)
 
     db_path = Path(db_str)
-    if not db_path.exists():
-        raise SystemExit(
-            f"Database not found: {db_path}\n"
-            "Run 'metabokg-build' first to build your metabolic knowledge graph."
-        )
+    require_graph(db_path)
 
     from metabokg.viz3d import launch
 

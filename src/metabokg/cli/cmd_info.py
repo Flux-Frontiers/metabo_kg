@@ -44,11 +44,11 @@ def info(db: str | None, vectors: str | None) -> None:
         f"Vectors : {vectors_path}  {'[exists]' if vectors_file.exists() else '[not built]'}"
     )
 
-    if not db_file.exists():
+    from metabokg.store import GraphStore, graph_is_built
+
+    if not graph_is_built(db_file):
         click.echo("\n[not built — run 'metabokg build' first]")
         return
-
-    from metabokg.store import GraphStore
 
     store = GraphStore(db_path)
     s = store.stats()

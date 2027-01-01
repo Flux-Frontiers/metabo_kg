@@ -384,7 +384,7 @@ Restart the MCP server afterwards — it holds an open handle to the graph.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `database not found` | No build has run | `metabokg-init`, or `metabokg-build --data DIR` |
+| `No graph at ...` | No build has run, or it left a graph with no nodes | `metabokg-init`, or `metabokg-build --data DIR` |
 | `Vector index not found` | Built with `--no-index` | Rebuild without `--no-index` |
 | `no such option: --lancedb` | Config predates 0.10.0 | Use `--vectors PATH` (a file, not a directory) |
 | Semantic tools return nothing | Vector store empty or stale | `metabokg info` to check, then rebuild |

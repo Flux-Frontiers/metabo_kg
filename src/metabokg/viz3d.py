@@ -779,7 +779,7 @@ def launch(
     try:
         import pyvista as pv
 
-        from metabokg.store import GraphStore
+        from metabokg.store import GraphStore, graph_is_built
     except ImportError:
         import sys
 
@@ -794,8 +794,8 @@ def launch(
     # Load data
     # ------------------------------------------------------------------
     db = Path(db_path)
-    if not db.exists():
-        raise FileNotFoundError(f"Database not found: {db}")
+    if not graph_is_built(db):
+        raise FileNotFoundError(f"No graph at {db}")
 
     store = GraphStore(str(db))
 

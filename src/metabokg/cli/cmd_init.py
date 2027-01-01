@@ -25,6 +25,7 @@ from metabokg.downloader import (
     download_kegg_names,
     download_reaction_detail,
 )
+from metabokg.store import graph_is_built
 
 _ALL_CORPUS_NAMES = [c.name for c in CORPUS_SPECS]
 
@@ -98,7 +99,8 @@ def _corpus_status(spec) -> dict:
     vectors_path = data_subdir / ".metabokg" / "vectors.sqlite"
 
     kinetics_str = ""
-    if db_path.exists():
+    db_ok = graph_is_built(db_path)
+    if db_ok:
         try:
             con = sqlite3.connect(str(db_path))
             n_kp = con.execute("SELECT COUNT(*) FROM kinetic_parameters").fetchone()[0]
@@ -110,10 +112,10 @@ def _corpus_status(spec) -> dict:
     return {
         "name": spec.name,
         "files": len(files),
-        "db_ok": db_path.exists(),
+        "db_ok": db_ok,
         "vectors_ok": vectors_path.exists(),
         "kinetics": kinetics_str,
-        "ready": db_path.exists() and vectors_path.exists(),
+        "ready": db_ok and vectors_path.exists(),
     }
 
 
@@ -132,7 +134,7 @@ def _build_one_corpus(spec, *, data_dir: Path, force: bool, no_kinetics: bool, M
     db_path_str, vectors_path_str = _colocate_db(data_subdir)
     db_path = Path(db_path_str)
 
-    if db_path.exists() and not force:
+    if graph_is_built(db_path) and not force:
         click.echo(
             f"SKIP {spec.name}: database already exists ({db_path}).\n  Use --force to rebuild."
         )

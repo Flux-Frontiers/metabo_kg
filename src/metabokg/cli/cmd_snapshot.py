@@ -15,7 +15,7 @@ from pathlib import Path
 import click
 
 from metabokg.cli.main import cli
-from metabokg.cli.options import db_option, resolve_db
+from metabokg.cli.options import db_option, require_graph, resolve_db
 from metabokg.snapshots import (
     SnapshotDelta,
     SnapshotManager,
@@ -89,11 +89,7 @@ def save_snapshot(
         metabokg snapshot save --subject corpus:hsa   # timestamp-keyed
     """
     db_path = Path(resolve_db(db))
-    if not db_path.exists():
-        click.echo(
-            f"ERROR: database not found at '{db_path}'. Run 'metabokg-build' first.", err=True
-        )
-        raise click.Abort()
+    require_graph(db_path)
 
     snapshots_path = (
         Path(snapshots_dir).resolve() if snapshots_dir else db_path.parent / "snapshots"

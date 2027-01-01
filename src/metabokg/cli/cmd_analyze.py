@@ -14,7 +14,7 @@ import click
 
 from metabokg.cli._utils import _timestamped_filename
 from metabokg.cli.main import cli
-from metabokg.cli.options import db_option, resolve_db
+from metabokg.cli.options import db_option, require_graph, resolve_db
 
 _OUTPUT_OPTION = click.option(
     "--output",
@@ -49,8 +49,7 @@ def analyze(db: str | None, output: str | None, top: int, plain: bool) -> None:
     Writes to a timestamped file by default (e.g. metabokg-analysis-2026-03-01-143022.md).
     """
     db_path = Path(resolve_db(db))
-    if not db_path.exists():
-        raise click.ClickException(f"database not found: {db_path}\nRun 'metabokg build' first.")
+    require_graph(db_path)
 
     from metabokg.analyze import PathwayAnalyzer
     from metabokg.thorough_analysis import render_thorough_report
@@ -77,8 +76,7 @@ def analyze_basic(db: str | None, output: str | None, top: int, plain: bool) -> 
     Writes to a timestamped file by default (e.g. metabokg-analysis-basic-2026-03-01-143022.md).
     """
     db_path = Path(resolve_db(db))
-    if not db_path.exists():
-        raise click.ClickException(f"database not found: {db_path}\nRun 'metabokg build' first.")
+    require_graph(db_path)
 
     from metabokg.analyze import PathwayAnalyzer, render_report
 

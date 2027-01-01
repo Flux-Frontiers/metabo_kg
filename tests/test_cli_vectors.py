@@ -24,9 +24,18 @@ from click.testing import CliRunner
 import metabokg.cli  # noqa: F401 — registers every subcommand on `cli`
 from metabokg.cli.main import cli
 from metabokg.cli.options import resolve_db, resolve_vectors
+from metabokg.primitives import MetaNode
+from metabokg.store import MetaStore
 
 # Commands that take --db/--vectors and construct a MetaKG.
 _KG_COMMANDS = ["build", "update", "query", "pack", "mcp"]
+
+
+def _built(db: Path) -> None:
+    """Write a graph with one node, the least that counts as built."""
+    store = MetaStore(db)
+    store.write([MetaNode("pwy:kegg:hsa00010", "pathway", "Glycolysis")], [])
+    store.close()
 
 
 @pytest.fixture
@@ -94,7 +103,7 @@ def corpus(tmp_path):
     dot = data / ".metabokg"
     dot.mkdir()
     db = dot / "hsa.sqlite"
-    db.touch()
+    _built(db)
     vectors = dot / "vectors.sqlite"
     vectors.touch()
     return {"data": data, "db": db, "vectors": vectors}
@@ -340,7 +349,7 @@ class TestVizLaunchers:
         import metabokg.metabokg_viz3d as viz3d
 
         db = tmp_path / "hsa.sqlite"
-        db.touch()
+        _built(db)
         captured: dict = {}
         fake = type(sys)("metabokg.viz3d")
         fake.launch = lambda **kwargs: captured.update(kwargs)
