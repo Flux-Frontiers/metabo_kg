@@ -368,3 +368,21 @@ def test_an_unchanged_snapshot_is_reported_not_printed_as_none(
     assert saved.exit_code == 0, saved.output
     assert "nothing saved" in saved.output
     assert "None" not in saved.output and "OK Snapshot saved" not in saved.output
+
+
+@pytest.mark.parametrize("args", [["list"], ["show", "1.0.0"], ["diff", "1.0.0", "1.0.0"]])
+def test_commands_read_where_save_writes(
+    args: list[str], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """``save`` writes beside the graph; the other commands looked in the current folder."""
+    db = tmp_path / "data" / "hsa.sqlite"
+    store = MetaStore(db)
+    store.write([MetaNode(id="cpd:kegg:C1", kind="compound", name="x", source_format="csv")], [])
+    store.close()
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("METABOKG_DB", str(db))
+    assert CliRunner().invoke(cli, ["snapshot", "save", "1.0.0"]).exit_code == 0
+
+    result = CliRunner().invoke(cli, ["snapshot", *args])
+    assert result.exit_code == 0, result.output
+    assert "1.0.0" in result.output

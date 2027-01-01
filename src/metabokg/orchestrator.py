@@ -11,6 +11,7 @@ Author: Eric G. Suchanek, PhD
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, cast
@@ -30,7 +31,7 @@ from metabokg.simulate import (
     SimulationConfig,
     WhatIfScenario,
 )
-from metabokg.store import MetaStore, graph_is_built
+from metabokg.store import DEFAULT_DB, MetaStore, graph_is_built
 
 # ---------------------------------------------------------------------------
 # Result types
@@ -311,15 +312,21 @@ class MetaKG:
         """
         Initialise MetaKG and resolve paths.
 
-        :param db_path: SQLite database path.  Defaults to ``.metabokg/hsa.sqlite``.
-        :param vectors_path: sqlite-vec store.  Defaults to ``.metabokg/vectors.sqlite``.
+        :param db_path: SQLite database path.  Defaults to ``METABOKG_DB``, then to
+            ``data/hsa_pathways/.metabokg/hsa.sqlite``, as the commands do.
+        :param vectors_path: sqlite-vec store.  Defaults to ``vectors.sqlite`` beside
+            *db_path*; ``METABOKG_VECTORS`` is read only when *db_path* is omitted.
         :param model: Sentence-transformer model name.
         """
         from metabokg.embed import DEFAULT_MODEL
 
-        base = Path.cwd() / ".metabokg"
-        self.db_path = Path(db_path) if db_path else base / "hsa.sqlite"
-        self.vectors_path = Path(vectors_path) if vectors_path else base / "vectors.sqlite"
+        if not db_path:
+            db_path = os.environ.get("METABOKG_DB", DEFAULT_DB)
+            vectors_path = vectors_path or os.environ.get("METABOKG_VECTORS")
+        self.db_path = Path(db_path)
+        self.vectors_path = (
+            Path(vectors_path) if vectors_path else self.db_path.with_name("vectors.sqlite")
+        )
         self.model_name = model or DEFAULT_MODEL
 
         self._store: MetaStore | None = None
