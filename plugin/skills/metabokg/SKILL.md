@@ -407,6 +407,7 @@ Snapshot JSON files live under `**/.metabokg/snapshots/` and are tracked in git 
 | Error | Fix |
 |---|---|
 | ODE simulation hangs | Set `ode_method="BDF"` — never use RK45 on metabolic networks |
+| `No graph at ...` (also shown for a graph with no nodes) | Run `metabokg build --data DIR`, or pass `--db` for the built corpus |
 | Empty query results | Run `metabokg init` (or `metabokg build --data DIR` per corpus) |
 | Enzyme names show as bare integers | Phase 3 enrichment needs `data/{org}_gene_names.tsv` — `metabokg init` fetches these automatically |
 | `--knockout Ldha` not found | Same as above — Phase 3 enrichment must have run |

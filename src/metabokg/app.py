@@ -30,7 +30,7 @@ import streamlit as st
 from pyvis.network import Network
 
 from metabokg.simulate import FBAResult, MetabolicSimulator, ODEResult, SimulationConfig
-from metabokg.store import GraphStore
+from metabokg.store import GraphStore, graph_is_built
 
 # ---------------------------------------------------------------------------
 # Constants — colours, shapes, and display strings
@@ -153,7 +153,7 @@ def _load_full_graph(db_path: str) -> tuple[list[dict[str, Any]], list[dict[str,
     user points at a different database), not on every Streamlit rerun.
     """
     resolved = _resolve_db_path(db_path)
-    if not resolved.exists() or not resolved.is_file():
+    if not graph_is_built(resolved):
         return [], []
     store = GraphStore(str(resolved))
     try:
@@ -174,7 +174,7 @@ def _load_store(db_path: str) -> GraphStore | None:
     :return: A connected ``GraphStore`` instance, or ``None`` if not found.
     """
     p = _resolve_db_path(db_path)
-    if not p.exists() or not p.is_file():
+    if not graph_is_built(p):
         return None
     try:
         return GraphStore(str(p))

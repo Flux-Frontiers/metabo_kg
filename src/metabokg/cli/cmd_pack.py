@@ -18,6 +18,7 @@ from metabokg.cli.main import cli
 from metabokg.cli.options import (
     db_option,
     model_option,
+    require_graph,
     resolve_db,
     resolve_vectors,
     vectors_option,
@@ -92,8 +93,7 @@ def pack(
     db_path = resolve_db(db)
     vectors_path = resolve_vectors(vectors)
 
-    if not Path(db_path).exists():
-        raise click.ClickException(f"database not found: {db_path}\nRun 'metabokg build' first.")
+    require_graph(db_path)
 
     if not Path(vectors_path).exists():
         raise click.ClickException(

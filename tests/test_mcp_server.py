@@ -283,6 +283,18 @@ def test_a_missing_graph_starts_and_each_call_reports_it(tmp_path):
     assert "no graph at" in result.content[0].text
 
 
+def test_an_empty_graph_is_refused_by_each_call(tmp_path):
+    """An interrupted build leaves a graph that holds nothing."""
+    MetaStore(tmp_path / "hsa.sqlite").close()
+
+    async def calls(client):
+        return await client.call_tool("stats", {})
+
+    result = _session(_server(tmp_path / "hsa.sqlite"), calls)
+    assert result.isError
+    assert "is empty" in result.content[0].text
+
+
 def test_sse_is_refused(tmp_path):
     result = CliRunner().invoke(cli, ["mcp", "--repo", str(tmp_path), "--transport", "sse"])
     assert result.exit_code == 2

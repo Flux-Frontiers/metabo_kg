@@ -16,6 +16,8 @@ from pathlib import Path
 import pytest
 
 from metabokg.cli.cmd_init import _colocate_db, _corpus_status, _print_corpus_table
+from metabokg.primitives import MetaNode
+from metabokg.store import MetaStore
 
 
 class StubSpec:
@@ -44,10 +46,9 @@ def _build_artifacts(corpus_dir: Path, *, db: bool, vectors: bool) -> None:
     dot = corpus_dir / ".metabokg"
     dot.mkdir(exist_ok=True)
     if db:
-        # a real (empty) sqlite file, so the kinetics probe takes its normal path
-        import sqlite3
-
-        sqlite3.connect(str(dot / "hsa.sqlite")).close()
+        store = MetaStore(dot / "hsa.sqlite")
+        store.write([MetaNode("pwy:kegg:hsa00010", "pathway", "Glycolysis")], [])
+        store.close()
     if vectors:
         (dot / "vectors.sqlite").touch()
 
@@ -70,6 +71,14 @@ class TestCorpusStatus:
             "vectors_ok": False,
             "ready": False,
         }
+
+    def test_an_empty_database_is_not_ready(self, spec, corpus_dir):
+        """An interrupted build leaves a database that holds nothing."""
+        _build_artifacts(corpus_dir, db=False, vectors=True)
+        MetaStore(corpus_dir / ".metabokg" / "hsa.sqlite").close()
+        status = _corpus_status(spec)
+        assert status["db_ok"] is False
+        assert status["ready"] is False
 
     def test_db_without_vectors_is_not_ready(self, spec, corpus_dir):
         _build_artifacts(corpus_dir, db=True, vectors=False)

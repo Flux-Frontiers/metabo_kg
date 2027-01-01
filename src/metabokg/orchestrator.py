@@ -30,7 +30,7 @@ from metabokg.simulate import (
     SimulationConfig,
     WhatIfScenario,
 )
-from metabokg.store import MetaStore
+from metabokg.store import MetaStore, graph_is_built
 
 # ---------------------------------------------------------------------------
 # Result types
@@ -353,6 +353,10 @@ class MetaKG:
         if self._simulator is None:
             self._simulator = MetabolicSimulator(self.store)
         return self._simulator
+
+    def is_built(self) -> bool:
+        """Whether the graph holds at least one node; the MCP server asks before serving it."""
+        return graph_is_built(self.db_path)
 
     # ------------------------------------------------------------------
     # Build

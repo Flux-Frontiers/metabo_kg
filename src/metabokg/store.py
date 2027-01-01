@@ -15,6 +15,7 @@ import json
 import sqlite3
 from collections import deque
 from collections.abc import Iterable, Sequence
+from contextlib import closing
 from pathlib import Path
 from typing import cast
 
@@ -113,6 +114,30 @@ CREATE INDEX IF NOT EXISTS idx_kp_reaction      ON kinetic_parameters(reaction_i
 CREATE INDEX IF NOT EXISTS idx_ri_enzyme        ON regulatory_interactions(enzyme_id);
 CREATE INDEX IF NOT EXISTS idx_ri_compound      ON regulatory_interactions(compound_id);
 """
+
+
+def graph_is_built(db_path: str | Path) -> bool:
+    """Whether *db_path* is a metabolic graph that holds at least one node.
+
+    ``kg_utils.store.graph_is_built`` for this package's own ``meta_nodes``
+    table. Never creates the file, and never raises for one that is missing or
+    is not a graph.
+
+    :param db_path: Path to the SQLite database.
+    :return: ``True`` when the graph has a node to serve.
+    """
+    path = Path(db_path)
+    if not path.is_file():
+        return False
+    # A WAL store in a read-only directory cannot open normally; immutable
+    # reads it without the sidecar files SQLite would have to create.
+    for mode in ("mode=rw", "immutable=1"):
+        try:
+            with closing(sqlite3.connect(f"{path.resolve().as_uri()}?{mode}", uri=True)) as con:
+                return con.execute("SELECT 1 FROM meta_nodes LIMIT 1").fetchone() is not None
+        except sqlite3.Error:
+            continue
+    return False
 
 
 class MetaStore:

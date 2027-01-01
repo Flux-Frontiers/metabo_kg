@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **A graph with no nodes is refused like a missing one.** An interrupted build
+  leaves one behind. `query`, `pack`, `analyze`, `analyze-basic`, `simulate`,
+  `enrich`, `snapshot save` and `viz3d` now stop with `No graph at <path>.
+  Build it first with 'metabokg build'.` and exit with status 1. `metabokg info`
+  says it is not built, `metabokg init` builds it instead of skipping it, and
+  the MCP server answers each call with the same advice.
+
 ## [0.19.0] - 2026-12-29
 
 ### Security

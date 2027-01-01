@@ -866,12 +866,12 @@ kg.simulate_ode(pathway_id="...", ode_method="BDF")
    ```
 3. Restart Claude Desktop after editing `claude_desktop_config.json`.
 
-### `WARNING: SQLite database not found`
+### `No graph at ...`
 
-Run `metabokg-build` first:
+No build has run, or an interrupted one left a graph with no nodes. Build it:
 
 ```bash
-metabokg-build --data ./data/hsa_pathways
+metabokg build --data ./data/hsa_pathways
 ```
 
 ---

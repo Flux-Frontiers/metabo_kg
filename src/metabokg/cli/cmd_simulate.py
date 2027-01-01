@@ -17,7 +17,7 @@ import click
 
 from metabokg.cli._utils import _parse_conc_args, _parse_factor_args, _write_output
 from metabokg.cli.main import cli
-from metabokg.cli.options import db_option, resolve_db
+from metabokg.cli.options import db_option, require_graph, resolve_db
 
 
 @cli.group("simulate")
@@ -63,8 +63,7 @@ def simulate(ctx: click.Context, db: str | None, output: str | None, plain: bool
 def fba(obj: dict, pathway: str | None, objective: str | None, minimize: bool) -> None:
     """Flux Balance Analysis — steady-state optimal flux distribution."""
     db_path = Path(obj["db"])
-    if not db_path.exists():
-        raise click.ClickException(f"database not found: {db_path}\nRun 'metabokg build' first.")
+    require_graph(db_path)
 
     from metabokg import MetaKG
     from metabokg.simulate import SimulationConfig, render_fba_result
@@ -126,8 +125,7 @@ def ode(
 ) -> None:
     """ODE kinetic simulation — concentration time-courses via Michaelis-Menten."""
     db_path = Path(obj["db"])
-    if not db_path.exists():
-        raise click.ClickException(f"database not found: {db_path}\nRun 'metabokg build' first.")
+    require_graph(db_path)
 
     from metabokg import MetaKG
     from metabokg.simulate import SimulationConfig, render_ode_result
@@ -203,8 +201,7 @@ def whatif(
 ) -> None:
     """Perturbation / what-if analysis — baseline vs. modified scenario."""
     db_path = Path(obj["db"])
-    if not db_path.exists():
-        raise click.ClickException(f"database not found: {db_path}\nRun 'metabokg build' first.")
+    require_graph(db_path)
 
     from metabokg import MetaKG
     from metabokg.simulate import SimulationConfig, WhatIfScenario, render_whatif_result
@@ -232,8 +229,7 @@ def whatif(
 def seed(obj: dict, force: bool) -> None:
     """Seed kinetic parameters from curated literature values (BRENDA, SABIO-RK)."""
     db_path = Path(obj["db"])
-    if not db_path.exists():
-        raise click.ClickException(f"database not found: {db_path}\nRun 'metabokg build' first.")
+    require_graph(db_path)
 
     from metabokg import MetaKG
 
@@ -254,8 +250,7 @@ def seed(obj: dict, force: bool) -> None:
 def seed_cho(obj: dict, force: bool) -> None:
     """Seed CHO-specific kinetic parameters (Cricetulus griseus, 37°C, pH 7.2)."""
     db_path = Path(obj["db"])
-    if not db_path.exists():
-        raise click.ClickException(f"database not found: {db_path}\nRun 'metabokg build' first.")
+    require_graph(db_path)
 
     from metabokg.cho_kinetics import seed_cho_kinetics
     from metabokg.store import MetaStore
