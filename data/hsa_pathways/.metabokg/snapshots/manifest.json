@@ -1,6 +1,6 @@
 {
   "format": "1.0",
-  "last_update": "2026-12-30T04:50:56.783077+00:00",
+  "last_update": "2027-01-01T21:21:08.467871+00:00",
   "snapshots": [
     {
       "key": "d1d7739022a14ab4bc65190e293ec9eafb131f08",
@@ -285,6 +285,53 @@
       "tool": "metabo-kg",
       "tool_version": "0.19.0",
       "file": "0.19.0.json",
+      "metrics": {
+        "total_nodes": 17058,
+        "total_edges": 41334,
+        "node_counts": {
+          "compound": 5115,
+          "enzyme": 9427,
+          "pathway": 369,
+          "reaction": 2147
+        },
+        "edge_counts": {
+          "CATALYZES": 2579,
+          "CONTAINS": 33255,
+          "PRODUCT_OF": 2745,
+          "SUBSTRATE_OF": 2755
+        },
+        "kinetic_params": 40,
+        "pathway_count": 369,
+        "dead_end_count": 0,
+        "category_counts": {
+          "cellular_process": 39,
+          "genetic_info_processing": 29,
+          "human_disease": 84,
+          "metabolic": 99,
+          "organismal_system": 98,
+          "signaling": 19,
+          "transport": 1
+        }
+      },
+      "deltas": {
+        "vs_previous": null,
+        "vs_baseline": {
+          "nodes": 8,
+          "edges": 1168,
+          "kinetic_params_delta": 8,
+          "pathway_delta": 0
+        }
+      }
+    },
+    {
+      "key": "0.20.0",
+      "branch": "release/0.20.0",
+      "timestamp": "2027-01-01T21:21:08.466657+00:00",
+      "version": "0.20.0",
+      "subject": "corpus:hsa",
+      "tool": "metabo-kg",
+      "tool_version": "0.20.0",
+      "file": "0.20.0.json",
       "metrics": {
         "total_nodes": 17058,
         "total_edges": 41334,

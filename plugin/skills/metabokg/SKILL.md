@@ -28,7 +28,7 @@ poetry add metabo-kg
 
 Adds to `pyproject.toml`:
 ```toml
-dependencies = ["metabo-kg>=0.19.0"]
+dependencies = ["metabo-kg>=0.20.0"]
 ```
 
 ## First-Time Setup: `metabokg init`
