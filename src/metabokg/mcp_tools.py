@@ -37,6 +37,7 @@ from kg_utils.mcp import Context, KGServer, kg_from, make_server
 
 if TYPE_CHECKING:
     from metabokg.orchestrator import MetaKG
+    from metabokg.snapshots import SnapshotManager
 
 
 # ---------------------------------------------------------------------------
@@ -410,7 +411,19 @@ def _mcp_pack(metabokg: MetaKG, text: str, k: int = 8, hop: int = 1) -> str:
     return result.to_markdown()
 
 
-def _mcp_snapshot_list(limit: int = 20) -> str:
+def _snapshots(metabokg: MetaKG) -> SnapshotManager:
+    """
+    Return the snapshot manager for the served graph.
+
+    :param metabokg: The session's graph.
+    :return: A manager over ``snapshots/`` beside the graph, where ``snapshot save`` writes.
+    """
+    from metabokg.snapshots import SnapshotManager
+
+    return SnapshotManager(metabokg.db_path.parent / "snapshots", db_path=metabokg.db_path)
+
+
+def _mcp_snapshot_list(metabokg: MetaKG, limit: int = 20) -> str:
     """
     List MetaKG metric snapshots in reverse chronological order.
 
@@ -423,17 +436,12 @@ def _mcp_snapshot_list(limit: int = 20) -> str:
         pass 0 for all).
     :return: JSON array of snapshot metadata dicts.
     """
-    from pathlib import Path
-
-    from metabokg.snapshots import SnapshotManager
-
-    snapshots_dir = Path.cwd() / ".metabokg" / "snapshots"
-    mgr = SnapshotManager(snapshots_dir)
+    mgr = _snapshots(metabokg)
     snaps = mgr.list_snapshots(limit=limit if limit > 0 else None)
     return json.dumps(snaps, indent=2, default=str)
 
 
-def _mcp_snapshot_show(key: str) -> str:
+def _mcp_snapshot_show(metabokg: MetaKG, key: str) -> str:
     """
     Show full details for a single MetaKG snapshot.
 
@@ -442,19 +450,14 @@ def _mcp_snapshot_show(key: str) -> str:
     :return: JSON object with full snapshot data including metrics,
         hub metabolites, and deltas vs. previous and baseline.
     """
-    from pathlib import Path
-
-    from metabokg.snapshots import SnapshotManager
-
-    snapshots_dir = Path.cwd() / ".metabokg" / "snapshots"
-    mgr = SnapshotManager(snapshots_dir)
+    mgr = _snapshots(metabokg)
     snap = mgr.load_snapshot(key)
     if snap is None:
         return json.dumps({"error": f"snapshot not found: {key!r}"})
     return json.dumps(snap.to_dict(), indent=2, default=str)
 
 
-def _mcp_snapshot_diff(key_a: str, key_b: str) -> str:
+def _mcp_snapshot_diff(metabokg: MetaKG, key_a: str, key_b: str) -> str:
     """
     Compare two MetaKG snapshots side-by-side (B − A).
 
@@ -463,12 +466,7 @@ def _mcp_snapshot_diff(key_a: str, key_b: str) -> str:
     :return: JSON object with metrics from both snapshots, aggregate delta,
         per-kind node count deltas, and per-relation edge count deltas.
     """
-    from pathlib import Path
-
-    from metabokg.snapshots import SnapshotManager
-
-    snapshots_dir = Path.cwd() / ".metabokg" / "snapshots"
-    mgr = SnapshotManager(snapshots_dir)
+    mgr = _snapshots(metabokg)
     return json.dumps(mgr.diff_snapshots(key_a, key_b), indent=2, default=str)
 
 
@@ -623,16 +621,16 @@ def seed_kinetics(force: bool = False, *, ctx: Context) -> str:
     return _mcp_seed_kinetics(kg_from(ctx), force)
 
 
-def snapshot_list(limit: int = 20) -> str:
-    return _mcp_snapshot_list(limit)
+def snapshot_list(limit: int = 20, *, ctx: Context) -> str:
+    return _mcp_snapshot_list(kg_from(ctx), limit)
 
 
-def snapshot_show(key: str) -> str:
-    return _mcp_snapshot_show(key)
+def snapshot_show(key: str, *, ctx: Context) -> str:
+    return _mcp_snapshot_show(kg_from(ctx), key)
 
 
-def snapshot_diff(key_a: str, key_b: str) -> str:
-    return _mcp_snapshot_diff(key_a, key_b)
+def snapshot_diff(key_a: str, key_b: str, *, ctx: Context) -> str:
+    return _mcp_snapshot_diff(kg_from(ctx), key_a, key_b)
 
 
 #: MetaKG's own tools, after the five canonical ones. Each takes its

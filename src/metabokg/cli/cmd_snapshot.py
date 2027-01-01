@@ -25,6 +25,16 @@ from metabokg.snapshots import (
 from metabokg.store import MetaStore
 
 
+def _snapshots_path(snapshots_dir: str | None, db: str | Path) -> Path:
+    """Return the folder *snapshots_dir* names, else ``snapshots/`` beside the graph.
+
+    :param snapshots_dir: The ``--snapshots-dir`` option.
+    :param db: The graph the snapshots measure.
+    :return: The snapshots folder.
+    """
+    return Path(snapshots_dir).resolve() if snapshots_dir else Path(db).parent / "snapshots"
+
+
 @cli.group("snapshot")
 def snapshot() -> None:
     """Manage temporal snapshots of MetaKG metrics."""
@@ -42,7 +52,7 @@ def snapshot() -> None:
     "--snapshots-dir",
     default=None,
     type=click.Path(),
-    help="Snapshots directory (default: .metabokg/snapshots).",
+    help="Snapshots directory (default: snapshots/ beside the graph).",
 )
 @click.option(
     "--branch",
@@ -80,7 +90,7 @@ def save_snapshot(
     UTC timestamp instead, which is the right answer for a corpus.
 
     Reads graph statistics, kinetic parameter counts, and hub metabolites from
-    the SQLite database. Snapshots are stored in .metabokg/snapshots/{key}.json.
+    the SQLite database. Snapshots are stored in snapshots/{key}.json beside it.
     The git tree hash is recorded as provenance and is not the key -- it is read
     before `git add` stages the snapshot, so it names a tree never committed.
 
@@ -91,9 +101,7 @@ def save_snapshot(
     db_path = Path(resolve_db(db))
     require_graph(db_path)
 
-    snapshots_path = (
-        Path(snapshots_dir).resolve() if snapshots_dir else db_path.parent / "snapshots"
-    )
+    snapshots_path = _snapshots_path(snapshots_dir, db_path)
 
     store = MetaStore(db_path)
     try:
@@ -138,7 +146,7 @@ def save_snapshot(
     "--snapshots-dir",
     default=None,
     type=click.Path(exists=True),
-    help="Snapshots directory (default: .metabokg/snapshots).",
+    help="Snapshots directory (default: snapshots/ beside the graph).",
 )
 @click.option("--limit", type=int, default=None, help="Max snapshots to show.")
 @click.option("--json", "output_json", is_flag=True, help="Output as JSON.")
@@ -149,9 +157,7 @@ def list_snapshots(snapshots_dir: str | None, limit: int | None, output_json: bo
     Shows key, timestamp, version, and key metrics (nodes, edges, pathways,
     kinetic parameters) for each snapshot.
     """
-    snapshots_path = (
-        Path(snapshots_dir).resolve() if snapshots_dir else Path.cwd() / ".metabokg" / "snapshots"
-    )
+    snapshots_path = _snapshots_path(snapshots_dir, resolve_db(None))
     mgr = SnapshotManager(snapshots_path)
     snapshots = mgr.list_snapshots(limit=limit)
 
@@ -194,7 +200,7 @@ def list_snapshots(snapshots_dir: str | None, limit: int | None, output_json: bo
     "--snapshots-dir",
     default=None,
     type=click.Path(exists=True),
-    help="Snapshots directory (default: .metabokg/snapshots).",
+    help="Snapshots directory (default: snapshots/ beside the graph).",
 )
 def show_snapshot(key: str, snapshots_dir: str | None) -> None:
     """
@@ -203,9 +209,7 @@ def show_snapshot(key: str, snapshots_dir: str | None) -> None:
     Shows all metrics, top hub metabolites, and deltas vs. previous and
     baseline snapshots.
     """
-    snapshots_path = (
-        Path(snapshots_dir).resolve() if snapshots_dir else Path.cwd() / ".metabokg" / "snapshots"
-    )
+    snapshots_path = _snapshots_path(snapshots_dir, resolve_db(None))
     mgr = SnapshotManager(snapshots_path)
     snap = mgr.load_snapshot(key)
 
@@ -282,7 +286,7 @@ def show_snapshot(key: str, snapshots_dir: str | None) -> None:
     "--snapshots-dir",
     default=None,
     type=click.Path(),
-    help="Snapshots directory (default: .metabokg/snapshots).",
+    help="Snapshots directory (default: snapshots/ beside the graph).",
 )
 @click.option(
     "--dry-run",
@@ -306,9 +310,7 @@ def prune_snapshots(snapshots_dir: str | None, dry_run: bool) -> None:
         metabokg snapshot prune --dry-run
         metabokg snapshot prune
     """
-    snapshots_path = (
-        Path(snapshots_dir).resolve() if snapshots_dir else Path.cwd() / ".metabokg" / "snapshots"
-    )
+    snapshots_path = _snapshots_path(snapshots_dir, resolve_db(None))
     mgr = SnapshotManager(snapshots_path)
     result = mgr.prune_snapshots(dry_run=dry_run)
 
@@ -341,7 +343,7 @@ def prune_snapshots(snapshots_dir: str | None, dry_run: bool) -> None:
     "--snapshots-dir",
     default=None,
     type=click.Path(exists=True),
-    help="Snapshots directory (default: .metabokg/snapshots).",
+    help="Snapshots directory (default: snapshots/ beside the graph).",
 )
 @click.option("--json", "output_json", is_flag=True, help="Output as JSON.")
 def diff_snapshots(key_a: str, key_b: str, snapshots_dir: str | None, output_json: bool) -> None:
@@ -353,9 +355,7 @@ def diff_snapshots(key_a: str, key_b: str, snapshots_dir: str | None, output_jso
     Example:
         metabokg snapshot diff abc123 def456
     """
-    snapshots_path = (
-        Path(snapshots_dir).resolve() if snapshots_dir else Path.cwd() / ".metabokg" / "snapshots"
-    )
+    snapshots_path = _snapshots_path(snapshots_dir, resolve_db(None))
     mgr = SnapshotManager(snapshots_path)
     result = mgr.diff_snapshots(key_a, key_b)
 

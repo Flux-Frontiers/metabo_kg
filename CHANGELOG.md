@@ -15,6 +15,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Build it first with 'metabokg build'.` and exit with status 1. `metabokg info`
   says it is not built, `metabokg init` builds it instead of skipping it, and
   the MCP server answers each call with the same advice.
+- **Snapshots are read where they are saved.** `snapshot save` writes to
+  `snapshots/` beside the graph, but `snapshot list`, `show`, `diff` and `prune`
+  and the three MCP snapshot tools read `.metabokg/snapshots` under the current
+  folder, so they found none. All now read beside the graph, and the MCP tools
+  follow `--repo`.
+
+### Changed
+
+- **`MetaKG()` opens the graph the commands open**: `METABOKG_DB`, else
+  `data/hsa_pathways/.metabokg/hsa.sqlite`. It was `.metabokg/hsa.sqlite` under
+  the current folder. `vectors_path` now defaults to `vectors.sqlite` beside
+  `db_path`, not under the current folder.
 
 ## [0.19.0] - 2026-12-29
 

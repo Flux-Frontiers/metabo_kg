@@ -13,15 +13,14 @@ from pathlib import Path
 import click
 
 from metabokg.embed import DEFAULT_MODEL
-from metabokg.store import graph_is_built
+from metabokg.store import DEFAULT_DB, graph_is_built
 
-_DEFAULT_DB = "data/hsa_pathways/.metabokg/hsa.sqlite"
 _DEFAULT_VECTORS = "data/hsa_pathways/.metabokg/vectors.sqlite"
 
 
 def resolve_db(db: str | None) -> str:
     """Return the effective db path: explicit arg > METABOKG_DB env > CWD default."""
-    return db or os.environ.get("METABOKG_DB", _DEFAULT_DB)
+    return db or os.environ.get("METABOKG_DB", DEFAULT_DB)
 
 
 def resolve_vectors(vectors: str | None) -> str:
@@ -43,7 +42,7 @@ db_option = click.option(
     "--db",
     default=None,
     show_default=False,
-    help=f"Path to MetaKG SQLite database (default: {_DEFAULT_DB} or METABOKG_DB env).",
+    help=f"Path to MetaKG SQLite database (default: {DEFAULT_DB} or METABOKG_DB env).",
 )
 
 vectors_option = click.option(

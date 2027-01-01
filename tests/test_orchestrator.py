@@ -3,12 +3,14 @@ Tests for metabokg.orchestrator — MetaKG top-level orchestrator and result typ
 """
 
 import json
+from pathlib import Path
 from unittest.mock import MagicMock
 
 import pytest
 from kg_utils.stats import stats_problems
 
 from metabokg import MetabolicRuntimeStats, MetaKG
+from metabokg.cli.options import resolve_db, resolve_vectors
 from metabokg.embed import SeedHit
 from metabokg.primitives import (
     KIND_COMPOUND,
@@ -451,9 +453,17 @@ class TestVectorsPath:
     """MetaKG's public vector-store surface after the sqlite-vec migration."""
 
     def test_default_is_a_sqlite_file_beside_the_graph(self, tmp_path, monkeypatch):
+        """Not in the current folder, which can hold another corpus."""
         monkeypatch.chdir(tmp_path)
+        kg = MetaKG(db_path=tmp_path / "elsewhere" / "cge.sqlite")
+        assert kg.vectors_path == tmp_path / "elsewhere" / "vectors.sqlite"
+
+    def test_no_arguments_open_the_graph_the_commands_open(self, monkeypatch):
+        monkeypatch.delenv("METABOKG_DB", raising=False)
+        monkeypatch.delenv("METABOKG_VECTORS", raising=False)
         kg = MetaKG()
-        assert kg.vectors_path == tmp_path / ".metabokg" / "vectors.sqlite"
+        assert kg.db_path == Path(resolve_db(None))
+        assert kg.vectors_path == Path(resolve_vectors(None))
 
     def test_explicit_path_is_honoured(self, tmp_path):
         kg = MetaKG(db_path=tmp_path / "g.sqlite", vectors_path=tmp_path / "v.sqlite")

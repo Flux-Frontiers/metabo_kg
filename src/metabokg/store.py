@@ -29,6 +29,9 @@ from metabokg.primitives import (
     RegulatoryInteraction,
 )
 
+#: The graph opened when none is named, relative to the current folder.
+DEFAULT_DB = "data/hsa_pathways/.metabokg/hsa.sqlite"
+
 # ---------------------------------------------------------------------------
 # Schema
 # ---------------------------------------------------------------------------

@@ -332,3 +332,34 @@ def test_stdio_subprocess_serves(db, tmp_path):
     assert stats.structuredContent["nodes"]["total"] == 5
     err = (tmp_path / "stderr.log").read_text(encoding="utf-8")
     assert "metabokg MCP server starting (stdio)" in err and f"db      : {db}" in err
+
+
+def test_snapshot_tools_read_beside_the_graph(db, tmp_path, monkeypatch):
+    """Snapshots come from the served graph's folder, not the server's working folder."""
+    runner = CliRunner()
+    for key in ("1.0.0", "1.1.0"):
+        saved = runner.invoke(cli, ["snapshot", "save", key, "--db", str(db)])
+        assert saved.exit_code == 0, saved.output
+        store = MetaStore(db)
+        store.write(
+            [MetaNode(id="cpd:kegg:C1", kind=KIND_COMPOUND, name="x", source_format="csv")], []
+        )
+        store.close()
+    elsewhere = tmp_path / "elsewhere"
+    elsewhere.mkdir()
+    monkeypatch.chdir(elsewhere)
+
+    async def calls(client):
+        return [
+            (await client.call_tool(name, args)).content[0].text
+            for name, args in (
+                ("snapshot_list", {}),
+                ("snapshot_show", {"key": "1.0.0"}),
+                ("snapshot_diff", {"key_a": "1.0.0", "key_b": "1.1.0"}),
+            )
+        ]
+
+    listed, shown, diff = (json.loads(t) for t in _session(_server(db), calls))
+    assert [s["key"] for s in listed] == ["1.1.0", "1.0.0"]
+    assert shown["key"] == "1.0.0"
+    assert "error" not in diff
